@@ -1,33 +1,33 @@
 ---
 layout: default
 ---
-<article class="post-shell">
-    <a class="back-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
-    <header class="post-header">
-        <div class="post-taxonomy">
-            {% if page.category %}<span class="category-label">{{ page.category | escape }}</span>{% endif %}
+<article class="mx-auto w-[calc(100%_-_36px)] max-w-[760px] pt-10 pb-[88px] sm:w-[calc(100%_-_48px)] sm:pt-[60px]">
+    <a class="mb-8 inline-block text-[12px] text-muted no-underline hover:text-accent-dark sm:mb-[42px]" href="{{ '/' | relative_url }}#writing">← All writing</a>
+    <header class="mb-8">
+        <div class="mb-[18px] flex flex-wrap items-center gap-[11px] text-[10px] text-soft">
+            {% if page.category %}<span class="rounded-[3px] bg-accent-wash px-2 py-[5px] text-[9px] font-bold tracking-[0.06em] uppercase text-accent-dark">{{ page.category | escape }}</span>{% endif %}
             {% if page.reading_time %}<span>{{ page.reading_time | escape }}</span>{% endif %}
         </div>
-        <h1>{{ page.title | escape }}</h1>
-        {% if page.excerpt %}<p class="post-deck">{{ page.excerpt | strip_html | strip_newlines | escape }}</p>{% endif %}
-        <div class="post-byline">
+        <h1 class="m-0 font-serif text-[clamp(40px,7vw,64px)] font-normal leading-[1.02] tracking-[-0.055em]">{{ page.title | escape }}</h1>
+        {% if page.excerpt %}<p class="my-[19px] text-[15px] leading-[1.7] text-muted sm:text-[17px]">{{ page.excerpt | strip_html | strip_newlines | escape }}</p>{% endif %}
+        <div class="flex flex-wrap items-center gap-[9px] text-[11px] text-soft">
             <span>{{ page.author | default: site.author.name | escape }}</span>
             <span aria-hidden="true">·</span>
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
         </div>
     </header>
     {% if page.featured_image %}
-    <figure class="post-cover">
+    <figure class="mb-11 overflow-hidden rounded-md bg-[#e9eee7]">
         {% assign cover_url = page.featured_image %}
         {% unless cover_url contains '://' %}{% assign cover_url = cover_url | relative_url %}{% endunless %}
-        <img src="{{ cover_url | escape }}" alt="{{ page.title | escape }}" fetchpriority="high">
+        <img class="max-h-[440px] w-full object-cover" src="{{ cover_url | escape }}" alt="{{ page.title | escape }}" fetchpriority="high">
     </figure>
     {% endif %}
     <div class="prose">
         {{ content }}
     </div>
-    <nav class="post-pagination" aria-label="Post navigation">
-        {% if page.previous %}<a class="pagination-link previous" href="{{ page.previous.url | relative_url }}"><span>Previous article</span><strong>{{ page.previous.title | escape }}</strong></a>{% endif %}
-        {% if page.next %}<a class="pagination-link next" href="{{ page.next.url | relative_url }}"><span>Next article</span><strong>{{ page.next.title | escape }}</strong></a>{% endif %}
+    <nav class="mt-[62px] grid grid-cols-2 gap-3 border-t border-line pt-[22px] sm:gap-4" aria-label="Post navigation">
+        {% if page.previous %}<a class="flex flex-col gap-2 text-ink no-underline" href="{{ page.previous.url | relative_url }}"><span class="text-[10px] tracking-[0.08em] uppercase text-soft">Previous article</span><strong class="font-serif text-sm leading-[1.4] font-normal sm:text-base">{{ page.previous.title | escape }}</strong></a>{% endif %}
+        {% if page.next %}<a class="flex flex-col gap-2 text-right text-ink no-underline" href="{{ page.next.url | relative_url }}"><span class="text-[10px] tracking-[0.08em] uppercase text-soft">Next article</span><strong class="font-serif text-sm leading-[1.4] font-normal sm:text-base">{{ page.next.title | escape }}</strong></a>{% endif %}
     </nav>
 </article>

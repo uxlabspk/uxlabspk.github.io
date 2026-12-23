@@ -65,8 +65,9 @@ Open the local address printed by Jekyll. The empty `baseurl` means local previe
 - `_config.yml` — site identity, GitHub Pages URL, and Jekyll settings
 - `_layouts/` — shared site shell and article layout
 - `_posts/` — editable Markdown articles
-- `assets/css/site.css` — responsive light theme and article typography
-- `.github/workflows/pages.yml` — GitHub Pages build and deploy workflow
+- `assets/css/input.css` — Tailwind source (theme tokens, hero decoration, Markdown typography)
+- `assets/css/tailwind.css` — compiled stylesheet, regenerate with `./scripts/tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --minify`
+- `.github/workflows/deploy.yml` — GitHub Pages build and deploy workflow
 - `about.md` — editable introduction page
 
 The repository contains only the static Jekyll blog and its source content; GitHub Pages does not run server-side PHP or database code.

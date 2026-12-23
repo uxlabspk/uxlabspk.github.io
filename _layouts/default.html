@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ site.lang | default: 'en' }}" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,30 +7,30 @@
     <meta name="theme-color" content="#f8f8f4">
     <title>{% if page.title and page.title != "Home" %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}</title>
     <link rel="icon" href="{{ '/public/logo.png' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url }}">
 </head>
-<body>
+<body class="bg-paper font-sans text-ink antialiased">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
-                <span class="brand-name">CODE HUNT'S</span>
-                <span class="brand-separator" aria-hidden="true">/</span>
-                <span class="brand-section">JOURNAL</span>
+    <header class="border-b border-line bg-[rgba(248,248,244,0.94)]">
+        <div class="mx-auto flex min-h-[68px] w-[calc(100%_-_36px)] max-w-[1120px] items-center justify-between gap-6 sm:min-h-[78px] sm:w-[calc(100%_-_48px)]">
+            <a class="inline-flex items-center gap-2 text-[9px] font-bold tracking-[0.13em] sm:gap-3 sm:text-[11px]" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
+                <span class="text-ink">CODE HUNT'S</span>
+                <span class="text-base font-normal text-[#aab2aa]" aria-hidden="true">/</span>
+                <span class="text-accent">JOURNAL</span>
             </a>
-            <nav class="site-nav" aria-label="Main navigation">
-                <a href="{{ '/#writing' | relative_url }}">Writing</a>
-                <a href="{{ '/about/' | relative_url }}">About</a>
+            <nav class="flex items-center gap-[17px] sm:gap-[30px]" aria-label="Main navigation">
+                <a class="text-[12px] text-muted no-underline transition-colors duration-200 hover:text-accent-dark sm:text-[13px]" href="{{ '/#writing' | relative_url }}">Writing</a>
+                <a class="text-[12px] text-muted no-underline transition-colors duration-200 hover:text-accent-dark sm:text-[13px]" href="{{ '/about/' | relative_url }}">About</a>
             </nav>
         </div>
     </header>
     <main id="main">
         {{ content }}
     </main>
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <p>© {{ site.time | date: "%Y" }} {{ site.author.name | default: site.title | escape }}</p>
-            <a href="{{ '/' | relative_url }}">Back to the journal ↑</a>
+    <footer class="border-t border-line">
+        <div class="mx-auto flex min-h-[70px] w-[calc(100%_-_36px)] max-w-[1120px] items-center justify-between gap-5 sm:min-h-[76px] sm:w-[calc(100%_-_48px)]">
+            <p class="m-0 text-[11px] text-soft">© {{ site.time | date: "%Y" }} {{ site.author.name | default: site.title | escape }}</p>
+            <a class="text-[12px] text-muted no-underline transition-colors duration-200 hover:text-accent-dark sm:text-[13px]" href="{{ '/' | relative_url }}">Back to the journal ↑</a>
         </div>
     </footer>
 </body>
