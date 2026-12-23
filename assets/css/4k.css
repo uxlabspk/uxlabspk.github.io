@@ -63,11 +63,16 @@
         padding-top: clamp(80px, 3vw, 120px);
     }
 
+    .site-article-back,
     .site-article-header,
     .site-article-content,
     .site-article-nav {
-        max-width: 1040px;
+        max-width: 1440px;
         margin-inline: auto;
+    }
+
+    .site-article-back {
+        display: block;
     }
 
     .site-article-header h1 {
