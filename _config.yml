@@ -11,7 +11,6 @@ highlighter: rouge
 permalink: /:title/
 excerpt_separator: "<!--more-->"
 exclude:
-  - uploads/
   - assets/css/input.css
   - scripts/
   - README.md

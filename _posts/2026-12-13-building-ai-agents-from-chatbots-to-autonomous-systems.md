@@ -2,8 +2,8 @@
 title: "Building AI agents: from chatbots to autonomous systems"
 excerpt: "Understand the spectrum of AI agent architectures — from simple prompt-response loops to multi-step autonomous planning systems."
 category: "AI Engineering"
-author: "MNFST Studio"
-featured_image: "https://picsum.photos/seed/ai-agents/800/500.jpg"
+author: "Muhammad Naveed"
+featured_image: "/uploads/featured_1782823172_46647d16.png"
 reading_time: "1 min read"
 date: 2026-12-23 12:00:00 +0000
 layout: post

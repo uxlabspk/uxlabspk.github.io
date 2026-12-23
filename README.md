@@ -9,7 +9,7 @@ A light, responsive personal blog for AI experiments, explanations, and tutorial
 3. The workflow at `.github/workflows/pages.yml` builds the Jekyll site and deploys it after pushes to `main`.
 4. Update the title, author, description, and URL in `_config.yml` to match your blog. `baseurl` is empty so pages and assets are served from the domain root. GitHub Pages only serves the root URL for a user-site repository named `<username>.github.io` or a custom domain; a regular project repository is served under `/<repository>/`.
 
-The legacy PHP application and admin interface have been removed. The site is published as static files, so it needs no PHP runtime or database. The old `uploads/` directory remains excluded from the generated site.
+The legacy PHP application and admin interface have been removed. The site is published as static files, so it needs no PHP runtime or database. Files in `uploads/` are included in the generated site and can be referenced from posts.
 
 ## Push your changes
 
@@ -41,13 +41,17 @@ excerpt: "A short summary for the article card and page description."
 category: "AI Experiments"
 author: "Your Name"
 reading_time: "5 min read"
-featured_image: "/assets/images/your-image.jpg"
+featured_image: "/uploads/your-image.jpg"
 ---
-
-Write your post in Markdown. Code fences, lists, links, tables, and blockquotes are supported.
 ```
 
-Add images under `assets/images/` (create the folder if needed) and reference them with a path beginning with `/`. For each new post, use its publication date in the filename and adjust the example metadata to suit the article. The six sample articles in `_posts/` are ready to edit.
+Write your post in Markdown. Code fences, lists, links, tables, and blockquotes are supported. Add an image inside the article with Markdown:
+
+```markdown
+![A short description of the image](/uploads/your-image.jpg)
+```
+
+Copy image files into `uploads/` (create a subfolder there if you like), then use a site-root path such as `/uploads/your-image.jpg` in Markdown or the `featured_image` field. The latter displays the image on the homepage and article cards; Markdown embeds it in the article body. Keep the leading `/` so the URL works from nested post pages. For each new post, use its publication date in the filename and adjust the example metadata to suit the article. The six sample articles in `_posts/` are ready to edit.
 
 ## Preview locally
 
