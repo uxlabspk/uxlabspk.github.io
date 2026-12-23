@@ -3,14 +3,23 @@ layout: default
 title: Home
 description: "Experiments, explanations, and practical tutorials on building with AI."
 ---
-<section class="relative overflow-hidden border-b border-line">
-    <span class="hero-ring" aria-hidden="true"></span>
-    <div class="relative mx-auto min-h-[460px] w-[calc(100%_-_36px)] max-w-[1120px] pb-[70px] pt-[84px] sm:min-h-[500px] sm:w-[calc(100%_-_48px)] sm:pb-[94px] sm:pt-[100px] md:min-h-[540px] md:pt-[114px]">
-        <p class="mb-[22px] text-[10px] font-bold uppercase leading-[1.5] tracking-[0.16em] text-accent"><span class="mr-2 inline-block h-[7px] w-[7px] rounded-full bg-[#7d9d76] align-[1px]" aria-hidden="true"></span> Experiments · Explanations · Tutorials</p>
-        <h1 class="m-0 max-w-[800px] font-serif text-[clamp(45px,12vw,62px)] font-normal leading-[0.99] tracking-[-0.065em] sm:text-[clamp(48px,7.6vw,88px)]">Ideas are good.<br><span class="italic text-accent">Working things are better.</span></h1>
-        <p class="mt-7 mb-[25px] max-w-[420px] text-[14px] leading-[1.8] text-muted sm:max-w-[540px] sm:text-base">A field notebook for building with AI: practical guides, honest experiments, and clear explanations of what happens under the hood.</p>
-        <a class="group inline-flex items-center gap-2.5 text-[13px] font-[650] text-accent-dark no-underline" href="#writing">Explore the writing <span class="transition-transform duration-200 group-hover:translate-x-[3px] group-hover:translate-y-[2px]" aria-hidden="true">↓</span></a>
-        <div class="absolute right-0 bottom-6 text-[8px] font-semibold tracking-[0.18em] text-[#a1a99e] [writing-mode:vertical-rl] sm:bottom-[45px] sm:text-[9px]" aria-hidden="true">NOTES FROM THE BUILD</div>
+<section class="border-b border-line" aria-labelledby="home-title">
+    <div class="mx-auto grid w-[calc(100%_-_36px)] max-w-[1120px] gap-12 py-[72px] sm:w-[calc(100%_-_48px)] sm:py-[92px] md:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.65fr)] md:items-end md:gap-20 md:py-[112px]">
+        <div>
+            <p class="mb-7 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Notes on building with AI</p>
+            <h1 id="home-title" class="m-0 max-w-[740px] font-serif text-[clamp(44px,8vw,82px)] font-normal leading-[1.02] tracking-[-0.06em]">I write about what it takes to <span class="italic text-accent">make AI useful.</span></h1>
+            <p class="mt-7 mb-0 max-w-[480px] text-[15px] leading-[1.8] text-muted sm:text-base">Practical guides, experiments, and clear explanations of the choices behind building with AI.</p>
+            <a class="mt-8 inline-flex items-center gap-2 border-b border-accent pb-1 text-[13px] font-semibold text-accent-dark no-underline transition-colors duration-200 hover:text-ink" href="#writing">Browse the notebook <span aria-hidden="true">↓</span></a>
+        </div>
+        {% if site.posts.size > 0 %}
+        {% assign latest_post = site.posts.first %}
+        <aside class="border-t border-line pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-1" aria-label="Latest writing">
+            <p class="mb-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-soft">Latest note <span class="mx-1.5 text-[#c4c8c0]" aria-hidden="true">/</span> <time datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%b %-d, %Y" }}</time></p>
+            <h2 class="mb-3 font-serif text-[25px] font-normal leading-[1.2] tracking-[-0.03em]"><a class="text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h2>
+            <p class="mb-5 text-[13px] leading-[1.75] text-muted">{{ latest_post.excerpt | strip_html | strip_newlines | truncate: 120 }}</p>
+            <a class="inline-flex items-center gap-2 text-[12px] font-semibold text-accent-dark no-underline hover:text-ink" href="{{ latest_post.url | relative_url }}">Read the article <span aria-hidden="true">↗</span></a>
+        </aside>
+        {% endif %}
     </div>
 </section>
 

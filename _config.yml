@@ -1,11 +1,11 @@
-title: "Code Hunt's Journal"
+title: "Muhammad Naveed Blogs"
 description: "Experiments, explanations, and practical tutorials on building with AI."
 url: "https://uxlabspk.github.io"
 baseurl: ""
 lang: en
 author:
-  name: "Code Hunt"
-  email: ""
+  name: "Muhammad Naveed"
+  email: "naveed@codehunts.co.uk"
 markdown: kramdown
 highlighter: rouge
 permalink: /:title/
