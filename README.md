@@ -55,14 +55,14 @@ Copy image files into `uploads/` (create a subfolder there if you like), then us
 
 ## Preview locally
 
-Install Ruby and Jekyll, then run:
+Install Ruby, Jekyll, and the pagination plugin, then run:
 
 ```sh
-gem install jekyll bundler
+gem install jekyll bundler jekyll-paginate
 jekyll serve
 ```
 
-Open the local address printed by Jekyll. The empty `baseurl` means local preview URLs do not include an extra path.
+Open the local address printed by Jekyll. The homepage shows 12 posts per page with Older/Newer navigation; the latest-article feature appears on the first page only. The empty `baseurl` means local preview URLs do not include an extra path.
 
 ## Design and structure
 
