@@ -10,7 +10,6 @@ description: "Experiments, explanations, and practical tutorials on building wit
     <div class="mx-auto grid w-[calc(100%_-_36px)] max-w-[1120px] gap-9 py-12 sm:w-[calc(100%_-_48px)] sm:gap-12 sm:py-16 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:items-center md:gap-16 md:py-[94px]">
         <div>
             <div class="mb-7 flex items-center gap-3">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-wash font-serif text-[19px] text-accent-dark" aria-hidden="true">{{ author_name | slice: 0 | upcase }}</span>
                 <p class="m-0 text-[14px] text-muted">By <span class="font-semibold text-ink">{{ author_name | escape }}</span></p>
             </div>
             <h1 id="home-title" class="m-0 max-w-[440px] font-serif text-[clamp(36px,5vw,56px)] font-normal leading-[1.08] tracking-[-0.045em]"><a class="text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h1>

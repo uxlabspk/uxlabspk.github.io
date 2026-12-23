@@ -5,7 +5,7 @@ category: "AI Engineering"
 author: "Muhammad Naveed"
 featured_image: "/uploads/featured_1782823172_46647d16.png"
 reading_time: "1 min read"
-date: 2026-12-23 12:00:00 +0000
+date: 2026-12-13 12:00:00 +0000
 layout: post
 ---
 
