@@ -82,7 +82,7 @@ description: "Experiments, explanations, and practical tutorials on building wit
         {% endfor %}
     </div>
     {% if paginator.total_pages > 1 %}
-    <nav class="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6" aria-label="Post pagination">
+    <nav class="site-pagination flex items-center justify-between gap-4 border-t border-line" aria-label="Post pagination">
         {% if paginator.previous_page %}
         <a class="text-[12px] font-semibold text-accent-dark no-underline hover:text-ink" href="{{ paginator.previous_page_path | relative_url }}">← Newer posts</a>
         {% else %}
