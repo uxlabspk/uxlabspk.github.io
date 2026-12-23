@@ -1,0 +1,102 @@
+@media (min-width: 2560px) {
+    .site-wide-container {
+        width: min(88vw, 1840px);
+        max-width: 1840px;
+    }
+
+    .site-header-container {
+        min-height: 104px;
+    }
+
+    .site-header-container > a {
+        font-size: 18px;
+    }
+
+    .site-header-container nav a,
+    .site-footer-container a,
+    .site-footer-container p {
+        font-size: 15px;
+    }
+
+    .site-footer-container {
+        min-height: 96px;
+    }
+
+    .site-home-hero {
+        gap: clamp(72px, 4vw, 112px);
+        padding-block: clamp(112px, 5vw, 176px);
+    }
+
+    .site-home-title {
+        max-width: 720px;
+        font-size: clamp(68px, 2.4vw, 92px);
+    }
+
+    .site-writing-section {
+        padding-block: clamp(112px, 4.2vw, 160px);
+    }
+
+    .site-writing-section h2 {
+        font-size: clamp(52px, 2vw, 72px);
+    }
+
+    .site-writing-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+    }
+
+    .site-writing-grid article > a > div:last-child {
+        padding: clamp(24px, 1.2vw, 40px);
+    }
+
+    .site-writing-grid h3 {
+        font-size: clamp(26px, 1.3vw, 34px);
+    }
+
+    .site-writing-grid article p {
+        font-size: clamp(15px, 0.65vw, 18px);
+    }
+
+    .site-article {
+        width: min(80vw, 1560px);
+        max-width: 1560px;
+        padding-top: clamp(80px, 3vw, 120px);
+    }
+
+    .site-article-header,
+    .site-article-content,
+    .site-article-nav {
+        max-width: 1040px;
+        margin-inline: auto;
+    }
+
+    .site-article-header h1 {
+        font-size: clamp(64px, 2.8vw, 96px);
+    }
+
+    .site-article-header > p {
+        font-size: clamp(18px, 0.75vw, 24px);
+    }
+
+    .site-article-feature {
+        max-width: 1440px;
+        margin-inline: auto;
+    }
+
+    .site-article-feature img {
+        max-height: 640px;
+    }
+
+    .site-article-content {
+        font-size: 19px;
+        line-height: 1.9;
+    }
+
+    .site-article-content h2 {
+        font-size: 40px;
+    }
+
+    .site-article-content h3 {
+        font-size: 31px;
+    }
+}

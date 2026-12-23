@@ -7,12 +7,12 @@ description: "Experiments, explanations, and practical tutorials on building wit
 {% assign latest_post = site.posts.first %}
 {% assign author_name = latest_post.author | default: site.author.name %}
 <section class="border-b border-line" aria-labelledby="home-title">
-    <div class="mx-auto grid w-[calc(100%_-_36px)] max-w-[1120px] gap-9 py-12 sm:w-[calc(100%_-_48px)] sm:gap-12 sm:py-16 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:items-center md:gap-16 md:py-[94px]">
+    <div class="site-wide-container site-home-hero mx-auto grid w-[calc(100%_-_36px)] max-w-[1120px] gap-9 py-12 sm:w-[calc(100%_-_48px)] sm:gap-12 sm:py-16 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:items-center md:gap-16 md:py-[94px]">
         <div>
             <div class="mb-7 flex items-center gap-3">
                 <p class="m-0 text-[14px] text-muted">By <span class="font-semibold text-ink">{{ author_name | escape }}</span></p>
             </div>
-            <h1 id="home-title" class="m-0 max-w-[440px] font-serif text-[clamp(36px,5vw,56px)] font-normal leading-[1.08] tracking-[-0.045em]"><a class="text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h1>
+            <h1 id="home-title" class="site-home-title m-0 max-w-[440px] font-serif text-[clamp(36px,5vw,56px)] font-normal leading-[1.08] tracking-[-0.045em]"><a class="text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h1>
             <div class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted">
                 <time datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%B %-d, %Y" }}</time>
                 {% if latest_post.reading_time %}<span aria-hidden="true">·</span><span>{{ latest_post.reading_time | escape }}</span>{% endif %}
@@ -31,15 +31,15 @@ description: "Experiments, explanations, and practical tutorials on building wit
 </section>
 {% else %}
 <section class="border-b border-line" aria-labelledby="home-title">
-    <div class="mx-auto w-[calc(100%_-_36px)] max-w-[1120px] py-[72px] sm:w-[calc(100%_-_48px)] sm:py-[92px]">
+    <div class="site-wide-container mx-auto w-[calc(100%_-_36px)] max-w-[1120px] py-[72px] sm:w-[calc(100%_-_48px)] sm:py-[92px]">
         <p class="mb-7 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Notes on building with AI</p>
-        <h1 id="home-title" class="m-0 max-w-[740px] font-serif text-[clamp(44px,8vw,82px)] font-normal leading-[1.02] tracking-[-0.06em]">I write about what it takes to <span class="italic text-accent">make AI useful.</span></h1>
+        <h1 id="home-title" class="site-home-title m-0 max-w-[740px] font-serif text-[clamp(44px,8vw,82px)] font-normal leading-[1.02] tracking-[-0.06em]">I write about what it takes to <span class="italic text-accent">make AI useful.</span></h1>
         <p class="mt-7 mb-0 max-w-[480px] text-[15px] leading-[1.8] text-muted sm:text-base">Practical guides, experiments, and clear explanations of the choices behind building with AI.</p>
     </div>
 </section>
 {% endif %}
 
-<section class="mx-auto w-[calc(100%_-_36px)] max-w-[1120px] scroll-mt-6 py-16 sm:w-[calc(100%_-_48px)] sm:pt-[88px] sm:pb-[90px]" id="writing" aria-labelledby="writing-title">
+<section class="site-wide-container site-writing-section mx-auto w-[calc(100%_-_36px)] max-w-[1120px] scroll-mt-6 py-16 sm:w-[calc(100%_-_48px)] sm:pt-[88px] sm:pb-[90px]" id="writing" aria-labelledby="writing-title">
     <div class="mb-[30px] flex items-end justify-between gap-5">
         <div>
             <p class="mb-2.5 text-[10px] font-bold uppercase leading-[1.5] tracking-[0.16em] text-accent">The notebook</p>
@@ -48,7 +48,7 @@ description: "Experiments, explanations, and practical tutorials on building wit
         <p class="mb-1.5 text-[12px] text-soft">{{ site.posts | size }} {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</p>
     </div>
     {% if site.posts.size > 0 %}
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-[22px] md:grid-cols-3">
+    <div class="site-writing-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-[22px] md:grid-cols-3">
         {% for post in site.posts %}
         <article class="min-w-0 overflow-hidden rounded-[7px] border border-line bg-surface transition duration-200 hover:-translate-y-[3px] hover:border-[#c9d6c9] hover:shadow-[0_12px_30px_rgba(37,58,42,0.07)]">
             <a class="group block h-full no-underline" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">

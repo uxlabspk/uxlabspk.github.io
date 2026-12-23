@@ -8,11 +8,12 @@
     <title>{% if page.title and page.title != "Home" %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}</title>
     <link rel="icon" href="{{ '/public/logo.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/4k.css' | relative_url }}">
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="border-b border-line bg-[rgba(248,248,244,0.94)]">
-        <div class="mx-auto flex min-h-[68px] w-[calc(100%_-_36px)] max-w-[1120px] items-center justify-between gap-6 sm:min-h-[78px] sm:w-[calc(100%_-_48px)]">
+        <div class="site-wide-container site-header-container mx-auto flex min-h-[68px] w-[calc(100%_-_36px)] max-w-[1120px] items-center justify-between gap-6 sm:min-h-[78px] sm:w-[calc(100%_-_48px)]">
             <a class="inline-flex items-center gap-2 font-bold tracking-[0.13em] sm:gap-3" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
                 <span class="text-accent">Muhammad Naveed</span>
             </a>
@@ -34,7 +35,7 @@
         {{ content }}
     </main>
     <footer class="border-t border-line">
-        <div class="mx-auto flex min-h-[70px] w-[calc(100%_-_36px)] max-w-[1120px] items-center justify-between gap-5 sm:min-h-[76px] sm:w-[calc(100%_-_48px)]">
+        <div class="site-wide-container site-footer-container mx-auto flex min-h-[70px] w-[calc(100%_-_36px)] max-w-[1120px] items-center justify-between gap-5 sm:min-h-[76px] sm:w-[calc(100%_-_48px)]">
             <p class="m-0 text-[11px] text-soft">© {{ site.time | date: "%Y" }} {{ site.author.name | default: site.title | escape }}</p>
             <a class="text-[12px] text-muted no-underline transition-colors duration-200 hover:text-accent-dark sm:text-[13px]" href="{{ '/' | relative_url }}">↑ Back to Top</a>
         </div>

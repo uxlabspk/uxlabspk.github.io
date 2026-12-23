@@ -70,6 +70,7 @@ Open the local address printed by Jekyll. The empty `baseurl` means local previe
 - `_layouts/` — shared site shell and article layout
 - `_posts/` — editable Markdown articles
 - `assets/css/input.css` — Tailwind source (theme tokens, hero decoration, Markdown typography)
+- `assets/css/4k.css` — layout and typography adjustments for 4K-wide screens
 - `assets/css/tailwind.css` — compiled stylesheet, regenerate with `./scripts/tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --minify`
 - `.github/workflows/deploy.yml` — GitHub Pages build and deploy workflow
 - `about.md` — editable introduction page
