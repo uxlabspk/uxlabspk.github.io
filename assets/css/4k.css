@@ -58,8 +58,8 @@
     }
 
     .site-article {
-        width: min(80vw, 1560px);
-        max-width: 1560px;
+        width: min(88vw, 1840px);
+        max-width: 1840px;
         padding-top: clamp(80px, 3vw, 120px);
     }
 
@@ -67,7 +67,7 @@
     .site-article-header,
     .site-article-content,
     .site-article-nav {
-        max-width: 1440px;
+        max-width: 1840px;
         margin-inline: auto;
     }
 
@@ -84,7 +84,7 @@
     }
 
     .site-article-feature {
-        max-width: 1440px;
+        max-width: 1840px;
         margin-inline: auto;
     }
 
