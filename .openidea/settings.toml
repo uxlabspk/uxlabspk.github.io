@@ -1,0 +1,2 @@
+[files]
+fileTypeOverrides = { "_layouts/default.html" = "django-html" }
