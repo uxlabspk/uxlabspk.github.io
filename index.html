@@ -1,29 +1,66 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <script>
-      // Undo public/404.html's /?/path bounce before React boots (GitHub Pages has no SPA rewrite).
-      (function (l) {
-        if (l.search[1] === "/") {
-          var decoded = l.search.slice(1).split("&").map(function (s) {
-            return s.replace(/~and~/g, "&");
-          }).join("?");
-          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
-        }
-      })(window.location);
-    </script>
-    <meta name="theme-color" content="#f7f7f4" />
-    <meta name="description" content="Immersyn is an independent AI research lab making powerful models small enough to run on your own device. Private, offline, and built around you." />
-    <title>Immersyn | Private AI, at home on your device</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+---
+layout: default
+title: Home
+description: "Experiments, explanations, and practical tutorials on building with AI."
+---
+<section class="hero">
+    <div class="hero-inner">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Experiments · Explanations · Tutorials</p>
+        <h1>Ideas are good.<br><span>Working things are better.</span></h1>
+        <p class="hero-copy">A field notebook for building with AI: practical guides, honest experiments, and clear explanations of what happens under the hood.</p>
+        <a class="text-link" href="#writing">Explore the writing <span aria-hidden="true">↓</span></a>
+        <div class="hero-note" aria-hidden="true">NOTES FROM THE BUILD</div>
+    </div>
+</section>
+
+<section class="writing-section" id="writing" aria-labelledby="writing-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">The notebook</p>
+            <h2 id="writing-title">Latest writing</h2>
+        </div>
+        <p class="article-count">{{ site.posts | size }} {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</p>
+    </div>
+    {% if site.posts.size > 0 %}
+    <div class="article-grid">
+        {% for post in site.posts %}
+        <article class="article-card">
+            <a class="card-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">
+                {% if post.featured_image %}
+                <div class="card-image-wrap">
+                    {% assign image_url = post.featured_image %}
+                    {% unless image_url contains '://' %}{% assign image_url = image_url | relative_url %}{% endunless %}
+                    <img class="card-image" src="{{ image_url | escape }}" alt="" loading="lazy">
+                </div>
+                {% else %}
+                <div class="card-image-wrap card-image-placeholder" aria-hidden="true"><span>CH / {{ forloop.index | prepend: '0' }}</span></div>
+                {% endif %}
+                <div class="card-body">
+                    <div class="card-meta">
+                        {% if post.category %}<span class="category-label">{{ post.category | escape }}</span>{% endif %}
+                        {% if post.reading_time %}<span>{{ post.reading_time | escape }}</span>{% endif %}
+                    </div>
+                    <h3>{{ post.title | escape }}</h3>
+                    <p class="card-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
+                    <div class="card-byline">
+                        <span>{{ post.author | default: site.author.name | escape }}</span>
+                        <span aria-hidden="true">·</span>
+                        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+                    </div>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>Your next idea starts here.</h3>
+        <p>Add a Markdown file to <code>_posts/</code> to publish your first article.</p>
+    </div>
+    {% endif %}
+</section>
+
+<section class="closing-note">
+    <p class="eyebrow">A living notebook</p>
+    <p>Built in the open, one useful idea at a time.</p>
+</section>

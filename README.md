@@ -1,75 +1,72 @@
-# React + TypeScript + Vite
+## Code Hunt's Journal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A light, responsive personal blog for AI experiments, explanations, and tutorials. The public site is built with Jekyll and Markdown, so it can be hosted on GitHub Pages without PHP, a database, or a paid CMS.
 
-Currently, two official plugins are available:
+## Publish on GitHub Pages
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. To publish at `https://uxlabspk.github.io/`, name the repository `uxlabspk.github.io` and push it to the `main` branch. Alternatively, configure a custom domain in GitHub Pages and update `url` in `_config.yml`.
+2. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+3. The workflow at `.github/workflows/pages.yml` builds the Jekyll site and deploys it after pushes to `main`.
+4. Update the title, author, description, and URL in `_config.yml` to match your blog. `baseurl` is empty so pages and assets are served from the domain root. GitHub Pages only serves the root URL for a user-site repository named `<username>.github.io` or a custom domain; a regular project repository is served under `/<repository>/`.
 
-## React Compiler
+The legacy PHP application and admin interface have been removed. The site is published as static files, so it needs no PHP runtime or database. The old `uploads/` directory remains excluded from the generated site.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Push your changes
 
-## Expanding the ESLint configuration
+This checkout is already on the `main` branch and has an `origin` remote. From the repository directory, review and push your changes with:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+git status
+git add -A
+git commit -m "Update blog"
+git push -u origin main
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The current remote is `https://github.com/uxlabspk/research.git`. Since `baseurl` is empty, publish at the domain root by renaming the GitHub repository to `uxlabspk.github.io` (or configuring a custom domain). If you rename it, update the local remote before pushing:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+git remote set-url origin https://github.com/uxlabspk/uxlabspk.github.io.git
 ```
+
+No changes are staged or pushed automatically; review `git status` and commit when you are ready.
+
+## Write a post
+
+Create a Markdown file in `_posts/` named `YYYY-MM-DD-your-post-title.md`:
+
+```markdown
+---
+title: "A useful title"
+excerpt: "A short summary for the article card and page description."
+category: "AI Experiments"
+author: "Your Name"
+reading_time: "5 min read"
+featured_image: "/assets/images/your-image.jpg"
+---
+
+Write your post in Markdown. Code fences, lists, links, tables, and blockquotes are supported.
+```
+
+Add images under `assets/images/` (create the folder if needed) and reference them with a path beginning with `/`. For each new post, use its publication date in the filename and adjust the example metadata to suit the article. The six sample articles in `_posts/` are ready to edit.
+
+## Preview locally
+
+Install Ruby and Jekyll, then run:
+
+```sh
+gem install jekyll bundler
+jekyll serve
+```
+
+Open the local address printed by Jekyll. The empty `baseurl` means local preview URLs do not include an extra path.
+
+## Design and structure
+
+- `_config.yml` — site identity, GitHub Pages URL, and Jekyll settings
+- `_layouts/` — shared site shell and article layout
+- `_posts/` — editable Markdown articles
+- `assets/css/site.css` — responsive light theme and article typography
+- `.github/workflows/pages.yml` — GitHub Pages build and deploy workflow
+- `about.md` — editable introduction page
+
+The repository contains only the static Jekyll blog and its source content; GitHub Pages does not run server-side PHP or database code.
