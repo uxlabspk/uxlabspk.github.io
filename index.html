@@ -8,22 +8,22 @@ description: "Experiments, explanations, and practical tutorials on building wit
 {% assign author_name = latest_post.author | default: site.author.name %}
 {% if paginator.page == 1 %}
 <section class="hero-grid border-b border-line" aria-labelledby="home-title">
-    <div class="site-wide-container site-home-hero mx-auto grid w-[calc(100%_-_36px)] max-w-[1120px] gap-9 py-12 sm:w-[calc(100%_-_48px)] sm:gap-12 sm:py-16 md:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] md:items-center md:gap-16 md:py-[88px]">
+    <div class="site-wide-container site-home-hero mx-auto grid w-[calc(100%_-_36px)] max-w-[1120px] gap-9 py-12 sm:w-[calc(100%_-_48px)] sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 lg:py-[88px]">
         <div>
             <p class="m-0 mb-6 text-[13px] text-muted">By <span class="font-semibold text-ink">{{ author_name | escape }}</span></p>
-            <h1 id="home-title" class="site-home-title m-0 max-w-[460px] font-sans text-[clamp(34px,4.6vw,52px)] font-semibold leading-[1.08] tracking-[-0.045em]"><a class="text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h1>
+            <h1 id="home-title" class="site-home-title m-0 max-w-[460px] font-sans text-[clamp(30px,4.6vw,52px)] font-semibold leading-[1.08] tracking-[-0.045em]"><a class="text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h1>
             <div class="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-medium text-muted">
                 <time datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%B %-d, %Y" }}</time>
                 {% if latest_post.reading_time %}<span aria-hidden="true">·</span><span>{{ latest_post.reading_time | escape }}</span>{% endif %}
             </div>
         </div>
-        <a class="group block aspect-[1.42] overflow-hidden rounded-[5px] border border-line bg-accent-wash" href="{{ latest_post.url | relative_url }}" aria-label="Read {{ latest_post.title | escape }}">
+        <a class="group block aspect-video w-full overflow-hidden rounded-[5px] border border-line bg-[#0a0a0a]" href="{{ latest_post.url | relative_url }}" aria-label="Read {{ latest_post.title | escape }}">
             {% if latest_post.featured_image %}
             {% assign image_url = latest_post.featured_image %}
             {% unless image_url contains '://' %}{% assign image_url = image_url | relative_url %}{% endunless %}
-            <img class="h-full w-full object-cover transition-transform duration-[450ms] group-hover:scale-[1.025]" src="{{ image_url | escape }}" alt="" fetchpriority="high">
+            <img class="h-full w-full object-contain transition-transform duration-[450ms] group-hover:scale-[1.02]" src="{{ image_url | escape }}" alt="" fetchpriority="high">
             {% else %}
-            <span class="flex h-full items-center justify-center px-6 text-[20px] font-medium tracking-[-0.02em] text-accent-dark">{{ latest_post.category | default: site.title | escape }}</span>
+            <span class="flex h-full items-center justify-center px-6 text-[20px] font-medium tracking-[-0.02em] text-paper">{{ latest_post.category | default: site.title | escape }}</span>
             {% endif %}
         </a>
     </div>
@@ -39,7 +39,7 @@ description: "Experiments, explanations, and practical tutorials on building wit
 </section>
 {% endif %}
 
-<section class="site-wide-container site-writing-section mx-auto w-[calc(100%_-_36px)] max-w-[1120px] scroll-mt-6 py-16 sm:w-[calc(100%_-_48px)] sm:pt-[84px] sm:pb-[90px]" id="writing" aria-labelledby="writing-title">
+<section class="site-wide-container site-writing-section mx-auto w-[calc(100%_-_36px)] max-w-[1120px] scroll-mt-24 py-16 sm:w-[calc(100%_-_48px)] sm:pt-[84px] sm:pb-[90px]" id="writing" aria-labelledby="writing-title">
     <div class="mb-[30px] flex items-end justify-between gap-5 border-b border-line pb-7">
         <div>
             <p class="kicker mb-3">The notebook</p>
@@ -48,19 +48,19 @@ description: "Experiments, explanations, and practical tutorials on building wit
         <p class="mb-1 text-[12px] font-medium text-soft">{{ site.posts | size }} {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</p>
     </div>
     {% if site.posts.size > 0 %}
-    <div class="site-writing-grid grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3">
+    <div class="site-writing-grid grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {% for post in paginator.posts %}
         {% assign post_number = paginator.page | minus: 1 | times: paginator.per_page | plus: forloop.index %}
         <article class="min-w-0 overflow-hidden rounded-[5px] border border-line bg-surface transition duration-200 hover:-translate-y-[3px] hover:border-[#c4d2cd] hover:shadow-[0_10px_24px_rgba(20,25,24,0.06)]">
             <a class="group block h-full no-underline" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">
                 {% if post.featured_image %}
-                <div class="relative aspect-[1.72] overflow-hidden bg-[#eef1ef]">
+                <div class="relative aspect-video overflow-hidden bg-[#0a0a0a]">
                     {% assign image_url = post.featured_image %}
                     {% unless image_url contains '://' %}{% assign image_url = image_url | relative_url %}{% endunless %}
-                    <img class="h-full w-full object-cover transition-transform duration-[450ms] group-hover:scale-[1.035]" src="{{ image_url | escape }}" alt="" loading="lazy">
+                    <img class="h-full w-full object-contain transition-transform duration-[450ms] group-hover:scale-[1.02]" src="{{ image_url | escape }}" alt="" loading="lazy">
                 </div>
                 {% else %}
-                <div class="relative flex aspect-[1.72] items-center justify-center overflow-hidden bg-[image:linear-gradient(135deg,#e9f0ee,#f2f2ec)]" aria-hidden="true"><span class="font-mono text-[18px] font-medium tracking-[0.08em] text-accent-dark">CH / {{ post_number | prepend: '0' }}</span></div>
+                <div class="relative flex aspect-video items-center justify-center overflow-hidden bg-[image:linear-gradient(135deg,#e9f0ee,#f2f2ec)]" aria-hidden="true"><span class="font-mono text-[18px] font-medium tracking-[0.08em] text-accent-dark">CH / {{ post_number | prepend: '0' }}</span></div>
                 {% endif %}
                 <div class="p-[20px] sm:p-[22px] sm:pb-[20px]">
                     <div class="flex flex-wrap items-center gap-[11px] text-[11px] font-medium text-soft">

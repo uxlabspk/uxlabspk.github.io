@@ -1,107 +1,116 @@
 @media (min-width: 2560px) {
     .site-wide-container {
-        width: min(88vw, 1840px);
-        max-width: 1840px;
+        width: min(92vw, 2400px);
+        max-width: 2400px;
     }
 
     .site-header-container {
-        min-height: 96px;
+        min-height: 116px;
     }
 
-    .site-header-container > a {
-        font-size: 18px;
+    .site-header-container > a > span:last-child {
+        font-size: 20px;
     }
 
-    .site-header-container nav a,
-    .site-footer-container a,
-    .site-footer-container p {
-        font-size: 15px;
+    .site-header-container > a > span:first-child {
+        width: 32px;
+        height: 32px;
+    }
+
+    .site-header-container nav a {
+        width: 28px;
+        height: 28px;
     }
 
     .site-footer-container {
-        min-height: 90px;
+        min-height: 108px;
+    }
+
+    .site-footer-container a,
+    .site-footer-container p {
+        font-size: 16px;
     }
 
     .site-home-hero {
-        gap: clamp(72px, 4vw, 112px);
-        padding-block: clamp(104px, 5vw, 160px);
+        gap: clamp(80px, 5vw, 140px);
+        padding-block: clamp(120px, 5vw, 180px);
+    }
+
+    .site-home-hero p {
+        font-size: 20px;
     }
 
     .site-home-title {
-        max-width: 760px;
-        font-size: clamp(64px, 2.3vw, 86px);
+        max-width: 820px;
+        font-size: clamp(76px, 3vw, 104px);
     }
 
     .site-writing-section {
-        padding-block: clamp(104px, 4vw, 148px);
+        padding-block: clamp(120px, 4.5vw, 170px);
     }
 
     .site-writing-section h2 {
-        font-size: clamp(48px, 1.9vw, 66px);
+        font-size: clamp(54px, 2vw, 74px);
+    }
+
+    .site-writing-section > div:first-child p {
+        font-size: 18px;
     }
 
     .site-writing-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 32px;
+        gap: 36px;
     }
 
     .site-writing-grid article > a > div:last-child {
-        padding: clamp(24px, 1.2vw, 36px);
+        padding: clamp(26px, 1.1vw, 38px);
     }
 
     .site-writing-grid h3 {
-        font-size: clamp(24px, 1.2vw, 30px);
+        font-size: clamp(25px, 1vw, 32px);
     }
 
     .site-writing-grid article p {
-        font-size: clamp(15px, 0.65vw, 18px);
+        font-size: clamp(15px, 0.6vw, 18px);
     }
 
     .site-article {
-        width: min(88vw, 1840px);
-        max-width: 1840px;
-        padding-top: clamp(80px, 3vw, 120px);
-    }
-
-    .site-article-back,
-    .site-article-header,
-    .site-article-content,
-    .site-article-nav {
-        max-width: 1840px;
-        margin-inline: auto;
+        max-width: 1440px;
+        padding-top: clamp(90px, 3vw, 140px);
     }
 
     .site-article-back {
-        display: inline-flex;
+        font-size: 16px;
     }
 
     .site-article-header h1 {
-        font-size: clamp(60px, 2.5vw, 88px);
+        font-size: clamp(72px, 2.8vw, 96px);
     }
 
     .site-article-header > p {
-        font-size: clamp(18px, 0.75vw, 23px);
+        font-size: 24px;
+        max-width: 1100px;
     }
 
     .site-article-feature {
-        max-width: 1840px;
-        margin-inline: auto;
-    }
-
-    .site-article-feature img {
-        max-height: 640px;
+        max-width: 1440px;
     }
 
     .site-article-content {
-        font-size: 18px;
+        font-size: 19px;
         line-height: 1.85;
+        max-width: 960px;
     }
 
     .site-article-content h2 {
-        font-size: 34px;
+        font-size: 36px;
     }
 
     .site-article-content h3 {
-        font-size: 26px;
+        font-size: 28px;
+    }
+
+    .site-article-nav strong {
+        font-size: 21px;
     }
 }

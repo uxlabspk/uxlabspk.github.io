@@ -2,7 +2,7 @@
 title: "How I Built a Live Urdu Speech Recognizer That Runs in Your Browser"
 excerpt: "A 4.6M-parameter model that writes Urdu while you speak, handles English words in the middle of a sentence, and needs no server. Here is how it works, what it was trained on, and how it compares with Whisper."
 category: "AI Experiments"
-author: "Naveed"
+author: "Muhammad Naveed"
 reading_time: "9 min read"
 featured_image: "/uploads/urdu-asr/urdu-streaming-asr-cover.svg"
 date: 2027-01-01 12:00:00 +0000

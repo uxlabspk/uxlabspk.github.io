@@ -45,5 +45,19 @@
             <a class="inline-flex items-center gap-2 text-[12px] font-medium text-muted no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ '/' | relative_url }}">↑ Back to Top</a>
         </div>
     </footer>
+    <script>
+        // Let readers open full-resolution diagrams and figures in a new tab.
+        document.querySelectorAll('.prose img').forEach(function (img) {
+            if (!img.closest('a')) {
+                var link = document.createElement('a');
+                link.href = img.src;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.title = 'Open full size';
+                img.parentNode.insertBefore(link, img);
+                link.appendChild(img);
+            }
+        });
+    </script>
 </body>
 </html>
