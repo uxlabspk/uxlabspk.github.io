@@ -5,7 +5,7 @@ category: "AI Experiments"
 author: "Naveed"
 reading_time: "9 min read"
 featured_image: "/uploads/urdu-asr/urdu-streaming-asr-cover.jpg"
-date: 2026-12-13 12:00:00 +0000
+date: 2027-01-01 12:00:00 +0000
 layout: post
 ---
 
@@ -42,6 +42,27 @@ The model is a **causal Conformer trained with CTC**. In plain words, this is wh
 | 9 Conformer blocks (width 144, 4 heads) | 4,350,672 |
 | Letter output | 6,525 |
 | **Total** | **4,579,229** |
+
+### Inside the encoder
+
+![Detailed architecture: on the left, audio passes through log-mel features, two causal convolutions, a linear projection, nine Conformer blocks, the CTC output layer and beam search. On the right, one Conformer block is opened up into feed-forward, chunked self-attention, causal convolution, feed-forward and LayerNorm, with skip connections](/uploads/urdu-asr/urdu-asr-architecture-detailed.png)
+
+The encoder is everything between the sound features and the letter scores. For one 640 ms piece of speech, 64 frames of 80 numbers go in, and 16 frames of 144 numbers come out.
+
+All nine Conformer blocks have the same design. Each one contains, in order:
+
+1. **Feed-forward layer.** It widens every frame from 144 to 576 numbers and back again. Only half of its result is added.
+2. **Chunked self-attention.** Four heads compare each frame with the rest of the current piece and the 64 frames before it. Rotary positions tell the model how far apart two frames are, so it can keep listening without running out of position numbers.
+3. **Causal convolution.** A depthwise convolution looks at 15 frames, the current one and the 14 before it, to catch short sound patterns.
+4. **A second feed-forward layer**, the same as the first, followed by a final LayerNorm.
+
+Each of the four parts has a skip connection, which adds its input back to its output. This makes a deep network easier to train.
+
+I used LayerNorm in the convolution part, where the original Conformer uses BatchNorm. LayerNorm works on one frame at a time, so it behaves the same in training and in live use.
+
+To work live, each block only has to remember two things: the last 64 frames for attention and the last 14 for convolution. That memory has a fixed limit, so it does not keep growing as you talk.
+
+There is no separate neural decoder. One small layer turns each frame into 45 letter scores, and the beam search does the rest.
 
 ## Making it live
 
