@@ -4,7 +4,7 @@ excerpt: "A 4.6M-parameter model that writes Urdu while you speak, handles Engli
 category: "AI Experiments"
 author: "Naveed"
 reading_time: "9 min read"
-featured_image: "/uploads/urdu-asr/urdu-streaming-asr-cover.jpg"
+featured_image: "/uploads/urdu-asr/urdu-streaming-asr-cover.svg"
 date: 2027-01-01 12:00:00 +0000
 layout: post
 ---
@@ -26,7 +26,7 @@ It does not add punctuation, and it writes numbers as words.
 
 ## The architecture
 
-![Five steps from sound to Urdu text: sound picture, shrink, nine Conformer blocks, letter scores and word check](/uploads/urdu-asr/urdu-asr-architecture.png)
+![Five steps from sound to Urdu text: sound picture, shrink, nine Conformer blocks, letter scores and word check](/uploads/urdu-asr/urdu-asr-architecture.svg)
 
 The model is a **causal Conformer trained with CTC**. In plain words, this is what happens to your voice:
 
@@ -45,7 +45,7 @@ The model is a **causal Conformer trained with CTC**. In plain words, this is wh
 
 ### Inside the encoder
 
-![Detailed architecture: on the left, audio passes through log-mel features, two causal convolutions, a linear projection, nine Conformer blocks, the CTC output layer and beam search. On the right, one Conformer block is opened up into feed-forward, chunked self-attention, causal convolution, feed-forward and LayerNorm, with skip connections](/uploads/urdu-asr/urdu-asr-architecture-detailed.png)
+![Detailed architecture: on the left, audio passes through log-mel features, two causal convolutions, a linear projection, nine Conformer blocks, the CTC output layer and beam search. On the right, one Conformer block is opened up into feed-forward, chunked self-attention, causal convolution, feed-forward and LayerNorm, with skip connections](/uploads/urdu-asr/urdu-asr-architecture-detailed.svg)
 
 The encoder is everything between the sound features and the letter scores. For one 640 ms piece of speech, 64 frames of 80 numbers go in, and 16 frames of 144 numbers come out.
 
@@ -66,7 +66,7 @@ There is no separate neural decoder. One small layer turns each frame into 45 le
 
 ## Making it live
 
-![A timeline of 640 ms pieces: the model sees the current piece and four past pieces, but nothing that has not been heard yet](/uploads/urdu-asr/urdu-asr-live-streaming.png)
+![A timeline of 640 ms pieces: the model sees the current piece and four past pieces, but nothing that has not been heard yet](/uploads/urdu-asr/urdu-asr-live-streaming.svg)
 
 Many speech models hear the whole recording before they write a word. That usually makes them more accurate, but it is useless for live captions.
 
@@ -95,7 +95,7 @@ The language model learned from **Urdu Wikipedia** and the training sentences. T
 
 ## Handling code switching
 
-![The same sentence before and after: English words mobile phone and doctor are rewritten in Urdu script](/uploads/urdu-asr/urdu-asr-code-switching.png)
+![The same sentence before and after: English words mobile phone and doctor are rewritten in Urdu script](/uploads/urdu-asr/urdu-asr-code-switching.svg)
 
 More than half of the natural-speech clips I looked at had English words in their transcripts. At first I removed them, because the model only writes Urdu letters. That was a mistake. I was deleting exactly the kind of speech I wanted it to understand.
 
@@ -137,7 +137,7 @@ One bug taught me a lot here. At first, the decoder scored a word only when a sp
 
 I ran every model on the same clips with the same text clean-up. English words were converted to Urdu script for all of them, so Whisper was not punished for writing "mobile" in English letters.
 
-![Bar chart of word error rate on FLEURS Urdu: Whisper large-v3 Urdu-tuned 18.0%, Whisper large-v3 19.2%, ours 24.5%, Whisper medium 28.4%, Tiny Urdu ASR 34.0%, Whisper small 41.5%](/uploads/urdu-asr/urdu-asr-fleurs-benchmark.png)
+![Bar chart of word error rate on FLEURS Urdu: Whisper large-v3 Urdu-tuned 18.0%, Whisper large-v3 19.2%, ours 24.5%, Whisper medium 28.4%, Tiny Urdu ASR 34.0%, Whisper small 41.5%](/uploads/urdu-asr/urdu-asr-fleurs-benchmark.svg)
 
 | Model | Size | Live | FLEURS | Natural speech | Mixed with English |
 |---|---|---|---|---|---|
