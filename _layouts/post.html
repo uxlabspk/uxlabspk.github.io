@@ -1,23 +1,23 @@
 ---
 layout: default
 ---
-<article class="site-article mx-auto w-[calc(100%_-_36px)] max-w-[1120px] sm:w-[calc(100%_-_48px)]   pt-10 pb-[88px] sm:w-[calc(100%_-_48px)] sm:pt-[60px]">
-    <a class="site-article-back mb-8 inline-block text-[12px] text-muted no-underline hover:text-accent-dark sm:mb-[42px]" href="{{ '/' | relative_url }}#writing">← All writing</a>
+<article class="site-article mx-auto w-[calc(100%_-_36px)] max-w-[1120px] pt-10 pb-[88px] sm:w-[calc(100%_-_48px)] sm:pt-[60px]">
+    <a class="site-article-back mb-8 inline-flex items-center gap-2 text-[12px] font-medium text-muted no-underline transition-colors duration-200 hover:text-accent-dark sm:mb-[42px]" href="{{ '/' | relative_url }}#writing">← All writing</a>
     <header class="site-article-header mb-8">
-        <div class="mb-[18px] flex flex-wrap items-center gap-[11px] text-[10px] text-soft">
-            {% if page.category %}<span class="rounded-[3px] bg-accent-wash px-2 py-[5px] text-[9px] font-bold tracking-[0.06em] uppercase text-accent-dark">{{ page.category | escape }}</span>{% endif %}
-            {% if page.reading_time %}<span>{{ page.reading_time | escape }}</span>{% endif %}
+        <div class="mb-[18px] flex flex-wrap items-center gap-[11px] text-[11px] text-soft">
+            {% if page.category %}<span class="rounded-[3px] bg-accent-wash px-2 py-[5px] text-[10px] font-semibold tracking-[0.04em] uppercase text-accent-dark">{{ page.category | escape }}</span>{% endif %}
+            {% if page.reading_time %}<span class="font-medium">{{ page.reading_time | escape }}</span>{% endif %}
         </div>
-        <h1 class="m-0 font-serif text-[clamp(40px,7vw,64px)] font-normal leading-[1.02] tracking-[-0.055em]">{{ page.title | escape }}</h1>
-        {% if page.excerpt %}<p class="my-[19px] text-[15px] leading-[1.7] text-muted sm:text-[17px]">{{ page.excerpt | strip_html | strip_newlines | escape }}</p>{% endif %}
-        <div class="flex flex-wrap items-center gap-[9px] text-[11px] text-soft">
-            <span>{{ page.author | default: site.author.name | escape }}</span>
+        <h1 class="m-0 font-sans text-[clamp(34px,5.6vw,58px)] font-semibold leading-[1.06] tracking-[-0.045em] text-ink">{{ page.title | escape }}</h1>
+        {% if page.excerpt %}<p class="my-[19px] text-[16px] leading-[1.75] text-muted sm:text-[18px]">{{ page.excerpt | strip_html | strip_newlines | escape }}</p>{% endif %}
+        <div class="flex flex-wrap items-center gap-[9px] text-[12px] text-soft">
+            <span class="font-medium text-muted">{{ page.author | default: site.author.name | escape }}</span>
             <span aria-hidden="true">·</span>
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
         </div>
     </header>
     {% if page.featured_image %}
-    <figure class="site-article-feature mb-11 overflow-hidden rounded-md bg-[#e9eee7]">
+    <figure class="site-article-feature mb-11 overflow-hidden rounded-[5px] border border-line bg-[#eef1ef]">
         {% assign cover_url = page.featured_image %}
         {% unless cover_url contains '://' %}{% assign cover_url = cover_url | relative_url %}{% endunless %}
         <img class="max-h-[440px] w-full object-cover" src="{{ cover_url | escape }}" alt="{{ page.title | escape }}" fetchpriority="high">
@@ -27,7 +27,7 @@ layout: default
         {{ content }}
     </div>
     <nav class="site-article-nav mt-[62px] grid grid-cols-2 gap-3 border-t border-line pt-[22px] sm:gap-4" aria-label="Post navigation">
-        {% if page.previous %}<a class="flex flex-col gap-2 text-ink no-underline" href="{{ page.previous.url | relative_url }}"><span class="text-[10px] tracking-[0.08em] uppercase text-soft">Previous article</span><strong class="font-serif text-sm leading-[1.4] font-normal sm:text-base">{{ page.previous.title | escape }}</strong></a>{% endif %}
-        {% if page.next %}<a class="flex flex-col gap-2 text-right text-ink no-underline" href="{{ page.next.url | relative_url }}"><span class="text-[10px] tracking-[0.08em] uppercase text-soft">Next article</span><strong class="font-serif text-sm leading-[1.4] font-normal sm:text-base">{{ page.next.title | escape }}</strong></a>{% endif %}
+        {% if page.previous %}<a class="flex flex-col gap-2 text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ page.previous.url | relative_url }}"><span class="text-[10px] font-semibold tracking-[0.08em] uppercase text-soft">Previous article</span><strong class="font-sans text-[15px] font-semibold leading-[1.4] tracking-[-0.02em] sm:text-[16px]">{{ page.previous.title | escape }}</strong></a>{% endif %}
+        {% if page.next %}<a class="flex flex-col gap-2 text-right text-ink no-underline transition-colors duration-200 hover:text-accent-dark" href="{{ page.next.url | relative_url }}"><span class="text-[10px] font-semibold tracking-[0.08em] uppercase text-soft">Next article</span><strong class="font-sans text-[15px] font-semibold leading-[1.4] tracking-[-0.02em] sm:text-[16px]">{{ page.next.title | escape }}</strong></a>{% endif %}
     </nav>
 </article>
